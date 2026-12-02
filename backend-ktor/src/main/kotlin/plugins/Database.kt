@@ -1,5 +1,6 @@
 package com.delminius.plugins
 
+import com.delminius.images.ImagesTable
 import com.delminius.notes.NotesTable
 import io.ktor.server.application.Application
 import org.jetbrains.exposed.v1.jdbc.Database
@@ -16,6 +17,6 @@ fun Application.configureDatabase() {
     )
 
     transaction {
-        SchemaUtils.create(NotesTable)
+        SchemaUtils.create(NotesTable, ImagesTable)
     }
 }
