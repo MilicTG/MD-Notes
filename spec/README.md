@@ -12,11 +12,12 @@ Sav aplikacijski kod piše autor ručno; dokumentacija i specifikacije u ovom fo
 
 | Komponenta | Tehnologija | Napomena |
 | :--- | :--- | :--- |
-| **Backend** | **Kotlin + Ktor + Exposed + SQLite** | REST API za bilješke i slike (port `8080`) |
-| **Android App** | **Android Native (Kotlin)** | Nativna klijentska aplikacija (dijeli jezik s backendom) |
+| **Backend A** | **Kotlin + Ktor + Exposed + SQLite** | REST API za bilješke i slike (port `8080`) |
+| **Backend B** | **Go (standardna biblioteka `net/http` + `database/sql` + SQLite)** | Isti REST API u čistom, idiomatskom Go-u (port `8081`) |
+| **Android App** | **Android Native (Kotlin)** | Nativna klijentska aplikacija |
 | **iOS App** | **iOS Native (Swift)** | Nativna klijentska aplikacija |
 
-> **Fokus:** Kotlin na backendu (Ktor) i Androidu + učenje Swifta na iOS-u. Pošto je REST API definiran u [api-contract.md](api-contract.md), u budućnosti se po želji uvijek može dodati i alternativni backend (npr. Go) bez promjena u mobilnim aplikacijama.
+> **Fokus:** Oba backenda implementiraju **identičan REST API ugovor** iz [api-contract.md](api-contract.md). U Go-u idemo bez frameworka — čista standardna biblioteka radi učenja Go sintakse i konvencija.
 
 ---
 
@@ -52,6 +53,7 @@ MD Notes/
 │   ├── android.md          # (TODO) Arhitektura i ekrani Android aplikacije
 │   └── ios.md              # (TODO) Arhitektura i ekrani iOS aplikacije
 ├── backend-ktor/           # Ktor backend (port 8080, piše autor)
+├── backend-go/             # Go backend (port 8081, piše autor)
 ├── android/                # Android Studio projekt (piše autor)
 └── ios/                    # Xcode projekt (piše autor)
 ```
@@ -60,7 +62,9 @@ MD Notes/
 
 ## 5. Odluke za MVP
 
-- **Baza podataka:** SQLite (lokalna datoteka `backend-ktor/data/notes.db`, bez dodatne infrastrukture) + **JetBrains Exposed DSL**.
+- **Baza podataka:** SQLite (svaki backend ima svoju lokalnu `data/notes.db` datoteku).
+  - Ktor: **JetBrains Exposed DSL**
+  - Go: standardni **`database/sql`** + pure-Go SQLite driver (`modernc.org/sqlite`)
 - **Autentifikacija:** Nema za MVP (fokus na čisti CRUD, Markdown i slike).
 - **Arhitektura koda:** Feature-based organizacija (`health/`, `notes/`, `images/`).
 
@@ -68,11 +72,16 @@ MD Notes/
 
 ## 6. Roadmap (Milestoneovi)
 
-### Faza 1 — Ktor Backend (`backend-ktor/`, port `8080`)
+### Faza 1A — Ktor Backend (`backend-ktor/`, port `8080`)
 - **M1 — Skeleton & Health Check:** ✅ Inicijalizacija projekta, JSON serijalizacija i `GET /health`.
 - **M2 — SQLite (Exposed) & Create/Read Notes:** ✅ Spajanje na SQLite, tablica `notes`, `POST /api/notes`, `GET /api/notes`, `GET /api/notes/{id}`.
 - **M3 — Update, Delete & Validacija:** ✅ `PUT /api/notes/{id}`, `DELETE /api/notes/{id}`, validacija i standardizirani error odgovori (`StatusPages`).
-- **M4 — Images Upload & Serving:** `POST /api/images` (`multipart/form-data`), spremanje na disk, validacija tipa/veličine, `GET /api/images/{id}` i `DELETE /api/images/{id}`.
+- **M4 — Images Upload & Serving:** ✅ `POST /api/images`, spremanje na disk, validacija tipa/veličine, `GET /api/images/{id}` i `DELETE /api/images/{id}`.
+
+### Faza 1B — Go Backend (`backend-go/`, port `8081`) — Parity s Ktorom
+- **G1 — Skeleton, Health & JSON Helpers:** `go.mod`, `cmd/server/main.go`, `internal/httpx` (JSON & error helperi), `GET /health`.
+- **G2 — SQLite (`database/sql`) & Notes CRUD + Validacija:** `internal/db`, `internal/notes` (`POST`, `GET`, `GET /{id}`, `PUT /{id}`, `DELETE /{id}`).
+- **G3 — Images Upload & Serving:** `internal/images` (`POST /api/images`, `GET /api/images/{id}`, `DELETE /api/images/{id}`).
 
 ### Faza 2 — Mobilne aplikacije (Android Native & iOS Native)
 - **M5 — Specifikacija ekrana i networking sloja** (`spec/android.md`, `spec/ios.md`).

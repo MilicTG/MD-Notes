@@ -6,7 +6,9 @@ Ovaj dokument je **jedini izvor istine** (*Single Source of Truth*) za komunikac
 
 ## 1. Opće konvencije
 
-- **Base URL (lokalno):** `http://localhost:8080`
+- **Base URL (lokalno):**
+  - Ktor backend: `http://localhost:8080`
+  - Go backend: `http://localhost:8081`
 - **Format podataka:** `application/json` (osim za upload i dohvat slika).
 - **Imenovanje JSON polja:** `camelCase` (`createdAt`, `updatedAt`, `mimeType`, `sizeBytes`).
 - **Datumi:** ISO-8601 UTC string (`2026-11-21T18:30:00Z`).
