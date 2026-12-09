@@ -79,7 +79,7 @@ MD Notes/
 - **M4 — Images Upload & Serving:** ✅ `POST /api/images`, spremanje na disk, validacija tipa/veličine, `GET /api/images/{id}` i `DELETE /api/images/{id}`.
 
 ### Faza 1B — Go Backend (`backend-go/`, port `8081`) — Parity s Ktorom
-- **G1 — Skeleton, Health & JSON Helpers:** `go.mod`, `cmd/server/main.go`, `internal/httpx` (JSON & error helperi), `GET /health`.
+- **G1 — Skeleton, Health & JSON Helpers:** ✅ `go.mod`, `cmd/server/main.go`, `internal/httpx` (JSON & error helperi), `GET /health`.
 - **G2 — SQLite (`database/sql`) & Notes CRUD + Validacija:** `internal/db`, `internal/notes` (`POST`, `GET`, `GET /{id}`, `PUT /{id}`, `DELETE /{id}`).
 - **G3 — Images Upload & Serving:** `internal/images` (`POST /api/images`, `GET /api/images/{id}`, `DELETE /api/images/{id}`).
 
