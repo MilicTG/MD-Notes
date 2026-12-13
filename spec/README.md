@@ -50,7 +50,7 @@ MD Notes/
 │   ├── README.md           # Ovaj dokument (pregled projekta)
 │   ├── data-model.md       # Model podataka, SQLite shema i spremanje slika
 │   ├── api-contract.md     # Točna definicija REST endpointa, JSON payloada i status kodova
-│   ├── android.md          # (TODO) Arhitektura i ekrani Android aplikacije
+│   ├── android.md          # Arhitektura, Navigation 3, Koin i ekrani Android aplikacije
 │   └── ios.md              # (TODO) Arhitektura i ekrani iOS aplikacije
 ├── backend-ktor/           # Ktor backend (port 8080, piše autor)
 ├── backend-go/             # Go backend (port 8081, piše autor)
