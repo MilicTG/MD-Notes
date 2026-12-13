@@ -108,7 +108,7 @@ Ne pišemo besmislene 1-linijske Use Caseove koji samo prosljeđuju poziv na `re
 
 ## 5. Android Milestoneovi (Korak po korak)
 
-- **A1 — Projekt, Dependencije & Koin:** Kreirati projekt u `android/` (Android Studio Empty Activity / Compose), dodati Koin, Navigation 3, Ktor Client i Kotlin Serialization u `libs.versions.toml`, postaviti `MdNotesApp` + `startKoin` + `INTERNET` permisiju.
+- **A1 — Projekt, Dependencije & Koin:** ✅ Kreirati projekt u `android/` (Android Studio Empty Activity / Compose), dodati Koin, Navigation 3, Ktor Client i Kotlin Serialization u `libs.versions.toml`, postaviti `MdNotesApp` + `startKoin` + `INTERNET` permisiju.
 - **A2 — Core Networking & Backend Switcher:** `BackendTarget`, `BaseUrlProvider`, `HttpClientFactory` (Ktor Client), testni `GET /health` poziv protiv Ktor i Go servera.
 - **A3 — Navigation 3 Kostur:** `NavKeys.kt` (`@Serializable NavKey`), `AppNavDisplay.kt` (`rememberNavBackStack` + `NavDisplay` + `rememberViewModelStoreNavEntryDecorator`), placeholder `NotesListScreen` i `NoteEditorScreen`.
 - **A4 — Notes CRUD (MVVM + Use Case):** `NotesRepository`, `NotesApi`, `SaveNoteUseCase`, `NotesListViewModel` + ekran, `NoteEditorViewModel` + ekran (bez slika i MD previewa).
