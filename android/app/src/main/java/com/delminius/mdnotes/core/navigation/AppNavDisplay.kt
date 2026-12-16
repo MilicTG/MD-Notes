@@ -22,7 +22,11 @@ fun AppNavDisplay() {
 
     NavDisplay(
         backStack = backStack,
-        onBack = { backStack.removeLastOrNull() },
+        onBack = {
+            if (backStack.size > 1) {
+                backStack.removeLastOrNull()
+            }
+        },
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
@@ -48,7 +52,11 @@ fun AppNavDisplay() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text("Editor — noteId: ${key.noteId ?: "NOVA"}")
-                    Button(onClick = { backStack.removeLastOrNull() }) {
+                    Button(onClick = {
+                        if (backStack.size > 1) {
+                            backStack.removeLastOrNull()
+                        }
+                    }) {
                         Text("Nazad")
                     }
                 }
